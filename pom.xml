@@ -79,6 +79,13 @@
         </dependency>
 
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+
+
         <!-- Синтаксический сахар для Criteria API -->
         <dependency>
             <groupId>net.kaczmarzyk</groupId>
