@@ -30,12 +30,15 @@ public class User {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    @Builder.Default
     @Column(name = "accountnonexpired", nullable = false)
     private boolean accountNonExpired = true;
 
+    @Builder.Default
     @Column(name = "accountnonlocked", nullable = false)
     private boolean accountNonLocked = true;
 
+    @Builder.Default
     @Column(name = "credentialsnonexpired", nullable = false)
     private boolean credentialsNonExpired = true;
 

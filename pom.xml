@@ -20,6 +20,7 @@
 
     <properties>
         <java.version>21</java.version>
+        <spring-cloud.version>2024.0.3</spring-cloud.version>
 
 
         <!-- Testcontainers 1.21.4:
@@ -39,7 +40,18 @@
 
 
     <dependencyManagement>
+
+        <!-- Spring Cloud для доступа к хранилищу секретов в докере -->
         <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+
             <!-- BOM для JUnit 5: управляет версиями Jupiter, Vintage, Platform и т.д. -->
             <dependency>
                 <groupId>org.junit</groupId>
@@ -78,10 +90,33 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-
+        <!-- Авторизация и аутентификация -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- Получение секретов из HashiCorp Vault -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-vault-config</artifactId>
+        </dependency>
+
+        <!-- JSON Web Token  -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.13.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.13.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.13.0</version>
         </dependency>
 
 
@@ -148,6 +183,15 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-docker-compose</artifactId>
             <scope>runtime</scope>
+        </dependency>
+
+        <!--
+            spring-boot-starter-validation:
+            - валидация через аннотации
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
         <!--
