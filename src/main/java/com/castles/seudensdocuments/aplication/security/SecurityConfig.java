@@ -112,17 +112,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "api/login")
                         .permitAll()
 
-                        .requestMatchers("/api/role", "/api/role/**")
-                        .hasRole("ADMIN")
-
-                        .requestMatchers("/api/user/check")
-                        .authenticated()
-
-                        .requestMatchers("/api/user")
-                        .hasRole("ADMIN")
-
-                        .anyRequest()
-                        .authenticated()
                 )
                         .addFilterBefore(
                                 new JwtAuthenticationFilter(
