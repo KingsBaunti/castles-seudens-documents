@@ -1,6 +1,7 @@
 app:
   jwt:
     secret-base64: ${JWT_SECRET_BASE64}
+    ttl: 2h
 
   security:
     admin:

@@ -26,8 +26,8 @@ public class VaultConnectionCheck implements ApplicationRunner {
 
         byte[] key = Base64.getDecoder().decode(secret);
 
-        if(key.length != 32){
-            throw new IllegalStateException("JWT-ключ должен содержать 32 байта");
+        if(key.length != 64){
+            throw new IllegalStateException("JWT-ключ должен содержать 64 байта");
         }
 
         log.info("JWT-ключ получен!");

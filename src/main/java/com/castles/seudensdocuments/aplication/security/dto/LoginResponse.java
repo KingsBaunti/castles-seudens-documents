@@ -1,4 +1,6 @@
 package com.castles.seudensdocuments.aplication.security.dto;
 
-public class LoginResponse {
+import java.time.Instant;
+
+public record LoginResponse(String token, Instant expirationAt) {
 }

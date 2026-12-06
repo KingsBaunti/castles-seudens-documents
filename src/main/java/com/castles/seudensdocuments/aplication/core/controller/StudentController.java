@@ -15,6 +15,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,6 +27,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/students")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class StudentController {
 
     private final StudentService studentService;
@@ -34,6 +36,7 @@ public class StudentController {
     //Создание нового студента
     //POST /api/students
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<StudentResponseDto> createStudent(@RequestBody StudentRequestDto requestDto) {
 
         return studentService.createStudent(requestDto);
@@ -50,6 +53,7 @@ public class StudentController {
     //Полное обновление студента по ID
     //PUT /api/students/{id}
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<StudentResponseDto> updateStudent(@PathVariable Long id, @RequestBody StudentRequestDto requestDto) {
         return studentService.updateStudent(id, requestDto);
     }
@@ -58,6 +62,7 @@ public class StudentController {
     //Удаление студента по ID
     //DELETE /api/students/{id}
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Map<String, String>> deleteStudent(@PathVariable Long id) {
         return studentService.deleteStudent(id);
     }
@@ -65,6 +70,7 @@ public class StudentController {
     //Загрузка аватарки
     //POST /api/students/{id}/avatar
     @PostMapping("/{id}/avatar")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Map<String, String>> uploadStudentAvatar(@PathVariable Long id, @RequestParam("file") MultipartFile file)  {
         return studentService.uploadAvatar(id, file);
     }
@@ -78,12 +84,14 @@ public class StudentController {
 
     //Добавление Х случайно сгенерированных студентов
     @PostMapping("/generate/{numberOfStudents}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Map<String, Object>> generateNumberOfStudents(@PathVariable int numberOfStudents){
         return studentService.generateStudents(numberOfStudents);
     }
 
     //Генерация случайных студентов с вставкой через batchUpdate
     @PostMapping("generate-batch/{numberOfStudents}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Map<String, Object>> generateButchNumberOfStudents(@PathVariable int numberOfStudents){
         return studentService.generateStudentsWithJdbcBatchUpdate(numberOfStudents);
     }
@@ -219,6 +227,7 @@ public class StudentController {
 
     //Импорт данных студентов из CSV файла
     @PostMapping("/upload")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CsvUploadResponse> uploadStudentsFromCsv(
             @RequestParam("file") MultipartFile file
     ){
