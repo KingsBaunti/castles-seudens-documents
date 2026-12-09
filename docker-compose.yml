@@ -2,8 +2,7 @@
 #Стоп - docker-compose down
 
 
-#Последняя верссия
-version: '3.8'
+
 
 services:
 
@@ -37,6 +36,27 @@ services:
       retries: 10
       start_period: 10s
 
+  vault:
+    image: hashicorp/vault:latest
+    container_name: student_documents_project_vault
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8200:8200"
+
+    cap_add:
+      - IPC_LOCK
+
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+
+    volumes:
+      - vault_data:/vault/file
+      - ./vault/config:/vault/config:ro
+      #ro - read only
+    command: server
+
 
 volumes:
   postgres_data:
+  vault_data:

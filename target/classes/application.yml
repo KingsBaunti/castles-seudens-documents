@@ -1,3 +1,13 @@
+app:
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}
+    ttl: 2h
+
+  security:
+    admin:
+      username: "admin"
+      password: "password"
+
 #Настрйоки для JdbcTemplate
 jdbc_template:
   dao:
@@ -5,6 +15,24 @@ jdbc_template:
 
 # настройка подключения к базе данных
 spring:
+  config:
+    import: "vault://"
+
+  cloud:
+    vault:
+      uri: http://127.0.0.1:8200
+      authentication: APPROLE
+      app-role:
+        role-id: ${VAULT_ROLE_ID}
+        secret-id: ${VAULT_SECRET_ID}
+      kv:
+        enabled: true
+        backend: secret
+        backend-version: 2
+        application-name: student-documents
+        default-context: student-documents
+
+
   datasource:
     #ссылка на БД в контейнере
     url: jdbc:postgresql://localhost:5433/students_documents_bd
@@ -44,7 +72,7 @@ logging:
     #Для написанного кода логирование максимальное
     com.castles.seudensdocuments.core: INFO
     #В логах отображаем информацию о обработке спрингом HHTP запросов
-    org.springframework.web: WARN
+    org.springframework.web: DEBUG
     #Отображаем в логах SQL запросы к БД
     org.hibernate.SQL: WARN
     #В SQL запросах к БД подставляем реальные значения вместо "?"
@@ -55,6 +83,12 @@ logging:
     org.hibernate.orm.results.bind: WARN
     #Отображаем в логах ResultSet
     org.hibernate.orm.jdbc.extract: WARN
+    #
+    org.springframework.security: DEBUG
+    #Диагностика подключения к Vault
+    org.springframework.cloud.vault: DEBUG
+    org.springframework.vault: DEBUG
+    org.springframework.vault.authentication: DEBUG
 
 #Настройки импорта из CSV
 csv:

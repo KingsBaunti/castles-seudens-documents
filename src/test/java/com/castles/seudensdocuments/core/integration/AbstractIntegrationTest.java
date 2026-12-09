@@ -2,14 +2,11 @@ package com.castles.seudensdocuments.core.integration;
 
 
 import annotation.EnableTestContainers;
-import com.castles.seudensdocuments.core.dto.PassportDto;
-import com.castles.seudensdocuments.core.dto.StudentRequestDto;
-import com.castles.seudensdocuments.core.dto.StudentResponseDto;
-import com.castles.seudensdocuments.core.dto.TranscriptDto;
-import com.castles.seudensdocuments.core.service.StudentService;
-import com.github.dockerjava.api.DockerClient;
-import com.github.dockerjava.httpclient5.ApacheDockerHttpClient;
-import org.junit.jupiter.api.AfterEach;
+import com.castles.seudensdocuments.aplication.core.dto.PassportDto;
+import com.castles.seudensdocuments.aplication.core.dto.StudentRequestDto;
+import com.castles.seudensdocuments.aplication.core.dto.StudentResponseDto;
+import com.castles.seudensdocuments.aplication.core.dto.TranscriptDto;
+import com.castles.seudensdocuments.aplication.core.service.StudentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -18,10 +15,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.shaded.com.github.dockerjava.core.DefaultDockerClientConfig;
-import org.testcontainers.shaded.com.github.dockerjava.core.DockerClientImpl;
 
-import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
 

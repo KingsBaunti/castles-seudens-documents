@@ -1,0 +1,25 @@
+CREATE SEQUENCE user_sequence START WITH 1 INCREMENT BY 50;
+CREATE SEQUENCE role_sequence START WITH 1 INCREMENT BY 50;
+
+CREATE TABLE role (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE "user" (
+    id BIGINT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    accountNonExpired BOOLEAN NOT NULL DEFAULT TRUE,
+    accountNonLocked BOOLEAN NOT NULL DEFAULT TRUE,
+    credentialsNonExpired BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE user_role (
+    user_id BIGINT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+    role_id BIGINT NOT NULL REFERENCES "role"(id) ON DELETE CASCADE,
+    PRIMARY KEY(user_id, role_id)
+);
+
+CREATE INDEX idx_user_username ON "user"(username);
