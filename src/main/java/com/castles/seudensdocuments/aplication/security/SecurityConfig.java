@@ -112,6 +112,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "api/login")
                         .permitAll()
 
+                        .requestMatchers(HttpMethod.POST, "/api/tasks")
+                        .authenticated()
+
                 )
                         .addFilterBefore(
                                 new JwtAuthenticationFilter(
