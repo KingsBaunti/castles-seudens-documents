@@ -13,7 +13,7 @@ public class RestTemplateConfig {
 
     @Bean
     public RestTemplate restTemplate(RestTemplateBuilder builder,
-                                     @Value("${app.tasks.stub-url}") String stubUrl,
+                                     @Value("${app.task.stub-url}") String stubUrl,
                                      @Value("${app.tasks.connect_timeout_seconds}") long connectionTimeoutSeconds,
                                      @Value("${app.tasks.read_timeout_seconds}") long readTimeoutSeconds){
         return builder

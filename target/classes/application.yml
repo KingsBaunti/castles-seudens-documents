@@ -5,6 +5,9 @@ app:
 
   task:
     stub-url: ${STUB_URL:http://localhost:8081}
+    max-attempts: 3
+    # Время по которому считаем Task зависим
+    processing-timeout-minutes: 1
 
 
   security:

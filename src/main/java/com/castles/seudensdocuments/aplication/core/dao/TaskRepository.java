@@ -43,9 +43,43 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
             ORDER BY created_at ASC, id ASC 
             LIMIT 10
             FOR UPDATE SKIP LOCKED                                                                                                   
-            
             """, nativeQuery = true)
     List<Task> lockRetryCandidates(@Param("deadLine") LocalDateTime deadLine);
 
+    //Task для повторного выполнения
+    @Query(value = """
+        SELECT id, version
+            FROM task
+                WHERE status IN('FAILED', 'IN_RETRY')
+                    OR(
+                        status = 'PROCESSING'
+                            AND (
+                                    processing_started_at IS NULL OR processing_started_at < :deadLine
+                                )
+                        )
+                ORDER BY created_at ASC, id ASC 
+                LIMIT 10
+            """, nativeQuery = true)
+    List<RetryCandidate> findRetryCandidates(@Param("deadLine") LocalDateTime deadLine);
+
+    //Захват задачи для восстановления
+    @Query(value = """
+        SELECT *
+        FROM task
+        WHERE id = :id
+          AND version = :version
+        FOR UPDATE SKIP LOCKED
+        """, nativeQuery = true)
+    Optional<Task> lockRetryCandidate(
+            @Param("id") Long id,
+            @Param("version") long version
+    );
+
+    //Проекция для получения ID и версии
+    interface RetryCandidate{
+        Long getId();
+
+        Long getVersion();
+    }
 
 }
