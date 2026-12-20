@@ -102,27 +102,40 @@ public class Task {
         this.processedAt = LocalDateTime.now();
     }
 
-    //Повтрная отправка в цикл обработки
-    public void advanceRetry(LocalDateTime deadLine, int maxAttempts){
+    public void advanceRetry(LocalDateTime deadLine, int maxAttempts) {
 
-        //Проверка зависшей задачи
-        if(this.status == TaskStatus.PROCESSING){
+        // Проверка зависшей задачи
+        if (this.status == TaskStatus.PROCESSING) {
 
-            if(this.processingStartedAt == null || this.processingStartedAt.isBefore(deadLine)){
+            if (this.processingStartedAt == null
+                    || this.processingStartedAt.isBefore(deadLine)) {
+
                 fail("Истекло время обработки задачи", maxAttempts);
             }
+
             return;
         }
 
-        //Проверка задачи в ожидании повтора
-        if(this.status != TaskStatus.FAILED && this.status != TaskStatus.IN_RETRY){
+        // Проверка статуса задачи
+        if (this.status != TaskStatus.FAILED
+                && this.status != TaskStatus.IN_RETRY) {
             return;
         }
 
-        //Проверка максимального количества попыток
-        if(this.retryAttempts >= maxAttempts){
+        // Проверка максимального количества попыток
+        if (this.retryAttempts >= maxAttempts) {
+
+            this.status = TaskStatus.PERMANENTLY_FAILED;
+            return;
+        }
+
+        // Подготовка к повторной попытке
+        if (this.status == TaskStatus.FAILED) {
+
             this.status = TaskStatus.IN_RETRY;
-        }else{
+
+        } else {
+
             this.status = TaskStatus.NEW;
         }
     }
