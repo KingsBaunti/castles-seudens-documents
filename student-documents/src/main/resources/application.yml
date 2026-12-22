@@ -1,0 +1,108 @@
+app:
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}
+    ttl: 2h
+
+  task:
+    stub-url: ${STUB_URL:http://localhost:8081}
+    max-attempts: 3
+    # Время по которому считаем Task зависим
+    processing-timeout-minutes: 1
+
+
+  security:
+    admin:
+      username: "admin"
+      password: "password"
+
+  tasks:
+    stud-url: " "
+    connect_timeout_seconds: 2
+    read_timeout_seconds: 2
+
+#Настрйоки для JdbcTemplate
+jdbc_template:
+  dao:
+    batch_size: 1000
+
+# настройка подключения к базе данных
+spring:
+  config:
+    import: "vault://"
+
+  cloud:
+    vault:
+      uri: http://127.0.0.1:8200
+      authentication: APPROLE
+      app-role:
+        role-id: ${VAULT_ROLE_ID}
+        secret-id: ${VAULT_SECRET_ID}
+      kv:
+        enabled: true
+        backend: secret
+        backend-version: 2
+        application-name: student-documents
+        default-context: student-documents
+
+
+  datasource:
+    #ссылка на БД в контейнере
+    url: jdbc:postgresql://localhost:5433/students_documents_bd
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    repair-on-migrate: true
+  jpa:
+
+    hibernate:
+      #validate - проверяет наличие таблиц и их колонки
+      #update - дополняет но не удаляет
+      #create-drop
+      ddl-auto: validate
+    #SQL в логах
+    show-sql: true
+
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 1000
+          order_updates: true
+        order_inserts: true
+        jdbc.batch_versioned_data: true
+        #Диалект с уточнением базы данных
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        #Формат SQL в логах
+        format_sql: true
+
+
+logging:
+  level:
+    #Для написанного кода логирование максимальное
+    com.castles.seudensdocuments.core: INFO
+    #В логах отображаем информацию о обработке спрингом HHTP запросов
+    org.springframework.web: DEBUG
+    #Отображаем в логах SQL запросы к БД
+    org.hibernate.SQL: WARN
+    #В SQL запросах к БД подставляем реальные значения вместо "?"
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+    org.hibernate.type.descriptor.sql: WARN
+    org.hibernate.orm.jdbc.bind: WARN
+    #Отображаем в логах подробно результат мапинга из БД
+    org.hibernate.orm.results.bind: WARN
+    #Отображаем в логах ResultSet
+    org.hibernate.orm.jdbc.extract: WARN
+    #
+    org.springframework.security: DEBUG
+    #Диагностика подключения к Vault
+    org.springframework.cloud.vault: DEBUG
+    org.springframework.vault: DEBUG
+    org.springframework.vault.authentication: DEBUG
+
+#Настройки импорта из CSV
+csv:
+  student:
+    dataStartRowInStudentCsv: 2

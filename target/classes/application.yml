@@ -3,10 +3,22 @@ app:
     secret-base64: ${JWT_SECRET_BASE64}
     ttl: 2h
 
+  task:
+    stub-url: ${STUB_URL:http://localhost:8081}
+    max-attempts: 3
+    # Время по которому считаем Task зависим
+    processing-timeout-minutes: 1
+
+
   security:
     admin:
       username: "admin"
       password: "password"
+
+  tasks:
+    stud-url: " "
+    connect_timeout_seconds: 2
+    read_timeout_seconds: 2
 
 #Настрйоки для JdbcTemplate
 jdbc_template:
