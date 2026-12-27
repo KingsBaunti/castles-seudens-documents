@@ -1,4 +1,4 @@
-package com.castles.seudensdocuments.core.integration.stub_service;
+package com.castles.seudensdocuments.core.integration.service;
 
 
 import com.castles.seudensdocuments.aplication.StudentsDocumentsApplication;

@@ -1,4 +1,4 @@
-package com.castles.seudensdocuments.core.integration;
+package com.castles.seudensdocuments.core.integration.service;
 
 
 import com.castles.seudensdocuments.aplication.core.dao.StudentRepository;
@@ -9,6 +9,7 @@ import com.castles.seudensdocuments.aplication.core.dto.csv.CsvRowError;
 import com.castles.seudensdocuments.aplication.core.dto.csv.CsvUploadResponse;
 import com.castles.seudensdocuments.aplication.core.mapper.StudentMapperImpl;
 import com.castles.seudensdocuments.aplication.core.model.Student;
+import com.castles.seudensdocuments.core.integration.AbstractIntegrationTest;
 import com.lowagie.text.pdf.PdfReader;
 import com.lowagie.text.pdf.parser.PdfTextExtractor;
 import jakarta.persistence.EntityNotFoundException;
@@ -36,7 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @Slf4j
-public class StudentServiceImplIntegrationTest extends AbstractIntegrationTest{
+public class StudentServiceImplIntegrationTest extends AbstractIntegrationTest {
     @Autowired
     private StudentMapperImpl studentMapper;
     @Autowired

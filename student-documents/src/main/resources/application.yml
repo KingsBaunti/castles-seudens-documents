@@ -8,17 +8,21 @@ app:
     max-attempts: 3
     # Время по которому считаем Task зависим
     processing-timeout-minutes: 1
+    #Максимальное количество ID, получаемое за один запуск планировщика
 
+  tasks:
+    connect_timeout_seconds: 2
+    read_timeout_seconds: 2
+    threads: 10
+    executor:
+      queue-capacity: 10
+      await-termination-session: 30
+    batch-size: 10
 
   security:
     admin:
       username: "admin"
       password: "password"
-
-  tasks:
-    stud-url: " "
-    connect_timeout_seconds: 2
-    read_timeout_seconds: 2
 
 #Настрйоки для JdbcTemplate
 jdbc_template:

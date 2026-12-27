@@ -1,4 +1,4 @@
-package com.castles.seudensdocuments.core.integration;
+package unit.factory;
 
 import com.castles.seudensdocuments.aplication.core.model.Task;
 import com.castles.seudensdocuments.aplication.core.model.enums.TaskType;
@@ -10,6 +10,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+
 
 class TaskHandlerFactoryTest {
 
