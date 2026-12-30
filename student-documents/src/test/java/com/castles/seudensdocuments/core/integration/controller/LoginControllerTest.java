@@ -1,4 +1,4 @@
-package com.castles.seudensdocuments.core.integration;
+package com.castles.seudensdocuments.core.integration.controller;
 
 import com.castles.seudensdocuments.aplication.StudentsDocumentsApplication;
 import org.springframework.test.context.ContextConfiguration;
